@@ -1,5 +1,6 @@
 # Composer
 /vendor/
+composer.lock
 
 # Environment
 .env
@@ -26,4 +27,6 @@ Thumbs.db
 # Logs
 *.log
 
-
+# opencode y odd
+.opencode/
+.atl/
