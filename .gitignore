@@ -26,6 +26,4 @@ Thumbs.db
 # Logs
 *.log
 
-# opencode y odd
-.opencode/
-.atl/
+
