@@ -29,10 +29,14 @@
 5. Register route wiring in `config/web.php`: add `controllerMap` entry and `urlManager.rules` entry.
 6. Return JSON envelopes via `App\Presentation\Http\Response\ApiResponse::success()` / `::error()`; controllers return arrays (global JSON response is configured).
 
-Global error messages come from `yii\web\Response::$httpStatuses` through
-`App\Presentation\Http\Error\ErrorFamily::publicMessage()`; do not hardcode new texts. Changing
-a family code, status or public message is a contract change: update `docs/api-errors.md` and
-its contract test.
+**Point of extension: serializer de colecciones.**
+- `ApiController::$serializer` configura la serialización de colecciones con claves `collectionEnvelope` (nombre de la clave que envuelve la colección, default `'items'`, sobreescribible por el hijo ej. `'data'`), `fieldsParam` (nombre del query param `fields`, default `'fields'`), y `expandParam` (nombre del query param `expand`, default `'expand'`).
+- `ApiSerializer` en `src/Presentation/Http/Response/` gestiona la serialización: envelope configurable, `_links`, `_meta`, cabeceras `X-Pagination-*`, y parámetros `fields`/`expand` con semántica compatible con `yii\rest\Serializer` (separador coma, `trim`, vacío ignorado; `expand` anidado con punto `a.b`). La whitelist de `fields`/`extraFields` también vive en Presentation, no en Domain/Application.
+- Los controladores hijos pueden sobrescribir `$serializer` para cambiar el envelope o las whitelists.
+- Global error messages come from `yii\web\Response::$httpStatuses` through
+  `App\Presentation\Http\Error\ErrorFamily::publicMessage()`; do not hardcode new texts. Changing
+  a family code, status or public message is a contract change: update `docs/api-errors.md` and
+  its contract test.
 
 ## Testing / runtime quirks
 

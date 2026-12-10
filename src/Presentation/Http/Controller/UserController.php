@@ -8,10 +8,8 @@ use App\Application\DTO\Common\PageRequest;
 use App\Application\DTO\Common\PaginatedResult;
 use App\Application\DTO\Common\SortCriteria;
 use App\Application\UseCase\User\ListUsers;
-use Yii;
 use yii\data\Pagination;
 use yii\data\Sort;
-use yii\web\Link;
 
 /**
  * User collection endpoint.
@@ -19,6 +17,9 @@ use yii\web\Link;
  * Variant with `yii\data\Pagination` and `yii\data\Sort`: both are delivery
  * details, so they are built here and translated into the framework-agnostic
  * `PageRequest` / `SortCriteria` the use case receives.
+ *
+ * Serialization of the collection (envelope, _links, _meta, headers,
+ * fields/expand) is delegated to ApiController::serializeCollection().
  */
 final class UserController extends ApiController
 {
@@ -41,7 +42,7 @@ final class UserController extends ApiController
      */
     public function actionIndex(): array
     {
-        $queryParams = Yii::$app->request->getQueryParams();
+        $queryParams = \Yii::$app->request->getQueryParams();
 
         // Sort whitelist: anything outside these attributes never leaves Presentation.
         $sort = new Sort([
@@ -81,35 +82,8 @@ final class UserController extends ApiController
         // Links and meta need the total, which only exists after the query.
         $pagination->totalCount = $result->totalCount;
 
+        // Delegamos la serialización al ApiController::serializeCollection()
+        // (envelope configurable, _links, _meta, cabeceras X-Pagination-*, fields/expand).
         return $this->serializeCollection($result, $pagination);
-    }
-
-    /**
-     * Mirrors `yii\rest\Serializer` for collections.
-     *
-     * @return array{
-     *     items: list<array<string, mixed>>,
-     *     _links: array<string, array{href: string}>,
-     *     _meta: array{totalCount: int, pageCount: int, currentPage: int, perPage: int}
-     * }
-     */
-    private function serializeCollection(PaginatedResult $result, Pagination $pagination): array
-    {
-        $headers = Yii::$app->response->getHeaders();
-        $headers->set('X-Pagination-Total-Count', (string) $pagination->totalCount);
-        $headers->set('X-Pagination-Page-Count', (string) $pagination->getPageCount());
-        $headers->set('X-Pagination-Current-Page', (string) ($pagination->getPage() + 1));
-        $headers->set('X-Pagination-Per-Page', (string) $pagination->getPageSize());
-
-        return [
-            'items' => $result->items,
-            '_links' => Link::serialize($pagination->getLinks(true)),
-            '_meta' => [
-                'totalCount' => $pagination->totalCount,
-                'pageCount' => $pagination->getPageCount(),
-                'currentPage' => $pagination->getPage() + 1,
-                'perPage' => $pagination->getPageSize(),
-            ],
-        ];
     }
 }

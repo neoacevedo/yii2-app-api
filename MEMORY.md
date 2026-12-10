@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-- Suite: `composer test` → 155 tests, 782 assertions, en verde (2026-12-09).
+- Suite: `composer test` → 155 tests, 782 assertions, en verde (2026-12-10).
 - Spec `specs/001-normalizacion-error/`: aprobada y **validada RF por RF** (18/18 cubiertos), con
   enmienda 2026-12-09 (RF-2, RF-18 y definición) que reconoce `error.status`. Hueco abierto:
   ningún test registra fallos con `YII_DEBUG=true` (criterio "en todos los entornos").
@@ -10,6 +10,7 @@
 - Spec `specs/002-xmlparser/`: aprobada (2026-12-09); T1–T9 completadas y huecos de validación
   cerrados con tests. Cobertura RF/RNF completa; pendiente de confirmación formal del usuario
   (no marcada como implementada).
+- Se implementó un serializer propio en `Presentation` para colecciones/recursos, configurable por controlador (estilo Yii2), sin romper la arquitectura limpia. `ApiController::$serializer` (sobreescribible: `collectionEnvelope`, `fieldsParam`, `expandParam`), `ApiSerializer` en `src/Presentation/Http/Response/`. Whitelists de `fields`/`extraFields` en Presentation. Sin cambios en `ErrorFamily` ni `docs/api-errors.md`.
 
 ## Sobre de error (spec 001)
 
@@ -79,3 +80,14 @@
 ## Notas
 
 - `AGENTS.md` sigue siendo la fuente de reglas permanentes; mover aquí solo lo temporal.
+- `docs/constitution.md` (aprobado 2026-12-10): 6 principios innegociables (stack mínimo,
+  spec→código, lógica≠interfaz, tests sin dependencias nuevas, datos del usuario, idioma
+  en-código-inglés / docs-español). Formaliza reglas que ya estaban en AGENTS.md/MEMORY.
+
+## Serializador de colecciones en Presentation
+
+- `ApiController::$serializer` propiedad sobreescribible con claves `collectionEnvelope`, `fieldsParam`, `expandParam`.
+- `ApiSerializer` en `src/Presentation/Http/Response/`: serializa `PaginatedResult` + `Pagination` con envelope configurable, `_links`, `_meta` y cabeceras `X-Pagination-*.` Soporta `fields` y `expand` por query param (parseo compatible con Yii: separado por comas, `trim`, vacío ignorado); `expand` anidado con punto (`a.b`); lo no permitido se ignora (sin error).
+- Whitelists de `fields`/`extraFields` definidas en Presentation (por controlador), no en Domain/Application. Los controladores pueden overridear `$serializer` (ej. `collectionEnvelope => 'data'`).
+- Default sin cambios: `GET /users` responde igual que hoy (JSON y XML), incluyendo `items`, `_links`, `_meta` y `X-Pagination-*`.
+- Sin cambios en `ErrorFamily`, `docs/api-errors.md` ni contrato de errores.

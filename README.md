@@ -251,3 +251,20 @@ composer test
 - La versión objetivo del framework es `yiisoft/yii2: ~2.2.0`.
 - La plantilla prioriza claridad arquitectónica sobre cantidad de features.
 - Para autenticación, persistencia y validaciones complejas, agregar adaptadores en `Infrastructure` y mantener los casos de uso independientes de Yii.
+
+## Donaciones
+
+Si este proyecto te resulta útil, considera hacer una donación:
+
+<div align="center">
+
+| Ko-fi                                                    | Bitcoin                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------ |
+| [![Ko-fi QR](/ko-fi.png)](https://ko-fi.com/neoacevedo) | <img title="" src="/Bitcoin.svg" alt="Bitcoin" width="399"> |
+| ☕ [Ko-fi](https://ko-fi.com/neoacevedo)                  | ₿ [Bitcoin](https://www.buda.com/link/neoacevedo)                    |
+
+</div>
+
+## Licencia
+
+Este proyecto está licenciado bajo la Licencia **GPL-3.0+** — consulta el archivo [LICENSE](LICENSE) para más detalles.
