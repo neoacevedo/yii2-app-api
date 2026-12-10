@@ -1,0 +1,23 @@
+services:
+  php:
+    image: webdevops/php-nginx-dev:8.3-alpine
+    container_name: yii2_app_api
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      WEB_DOCUMENT_ROOT: /app/public
+      PHP_DISPLAY_ERRORS: "1"
+    ports:
+      - "8080:80"
+    networks:
+      yii2_app_api_net:
+        ipv4_address: 172.25.10.10
+
+networks:
+  yii2_app_api_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.10.0/24
+          gateway: 172.25.10.1
