@@ -30,3 +30,6 @@ Thumbs.db
 # opencode y odd
 .opencode/
 .atl/
+
+# docker
+docker-compose.yml

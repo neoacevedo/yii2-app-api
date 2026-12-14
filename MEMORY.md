@@ -72,6 +72,8 @@
 - En `urlManager`, la ruta específica (`GET users`) va antes del comodín `GET`.
 - No añadir el `406` a la tabla de familias de `docs/api-errors.md`: el test de contrato exige
   exactamente una fila por familia; se documenta en prosa como `bad_request`.
+- Las tablas Markdown necesitan la fila separadora `| --- | … |` tras la cabecera; sin ella no se
+  renderizan (pasó en Familias) y el test de contrato no lo detecta: solo lee las filas `\d{3}`.
 - No volver al `ContentNegotiator` de Yii para la respuesta: ante empate respeta el orden del
   `Accept`, y la spec exige JSON. Toda negociación pasa por `ResponseFormat::select()`.
 - El parser XML no debe habilitar `LIBXML_NOENT` ni eliminar `LIBXML_NONET`; `DOCTYPE`/`ENTITY`

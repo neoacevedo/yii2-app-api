@@ -60,6 +60,7 @@ El mismo sobre en XML (petición con `Accept: application/xml`):
 ## Familias
 
 | Estado | Código | Significado | Mensaje público |
+| --- | --- | --- | --- |
 | 400 | `bad_request` | Petición inválida o 4xx no catalogado | `Bad Request` |
 | 401 | `unauthorized` | Credenciales ausentes o inválidas | `Unauthorized` |
 | 403 | `forbidden` | Acceso denegado | `Forbidden` |
